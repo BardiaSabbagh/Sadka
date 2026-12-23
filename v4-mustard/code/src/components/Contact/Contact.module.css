@@ -1,0 +1,267 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  min-height: var(--stage);
+  /* Covers the hairline at its right edge while it slides in; the pixels lie above it. */
+  box-shadow: 2px 0 var(--bg);
+  /* The pixels keep the right edge. The same room on the left keeps everything in the middle. */
+  padding: clamp(5.5rem, 12vh, 8rem) calc(var(--tail-side) + clamp(0.35rem, 1.5vw, 1.5rem))
+    calc(var(--toolbar) + 1rem);
+}
+
+.main {
+  text-align: center;
+}
+
+.lead {
+  margin-block: 0.5rem clamp(1.5rem, 4vh, 3rem);
+  font-size: 1.1875rem;
+}
+
+/* S A D K A: five equal places, read from the left. */
+.word {
+  --gap: clamp(0.3rem, 1vw, 1rem);
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+.place {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1 / 1.3;
+}
+
+.letter,
+.banner,
+.pixels {
+  position: absolute;
+  inset: 0;
+}
+
+.letter {
+  display: grid;
+  place-items: center;
+  font-size: 138cqw;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.place[data-state="banner"] .letter,
+.place:not([data-state="banner"]) .banner {
+  visibility: hidden;
+}
+
+/* The letter tears into shifted strips just before the pixels take it. */
+.place[data-state="glitch"] .letter {
+  animation: tear 0.42s steps(1) infinite;
+}
+
+@keyframes tear {
+  0% {
+    clip-path: inset(0);
+    transform: none;
+    color: var(--text);
+  }
+  20% {
+    clip-path: inset(0 0 62% 0);
+    transform: translateX(-7%);
+    color: var(--accent);
+  }
+  40% {
+    clip-path: inset(34% 0 22% 0);
+    transform: translateX(9%);
+    color: var(--text);
+  }
+  60% {
+    clip-path: inset(70% 0 0 0);
+    transform: translateX(-5%) skewX(-8deg);
+    color: var(--accent);
+  }
+  80% {
+    clip-path: inset(12% 0 48% 0);
+    transform: translateX(6%);
+    color: var(--text);
+  }
+}
+
+.banner {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 1.8vw, var(--radius));
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.banner svg {
+  width: 40cqw;
+  height: 40cqw;
+}
+
+/* The letter stays in the corner, so the five still spell the name. */
+.mark {
+  position: absolute;
+  left: 0.5em;
+  top: 0.2em;
+  font-size: clamp(0.875rem, 12cqw, 1.75rem);
+  font-weight: 800;
+}
+
+.app {
+  font-size: clamp(0.8125rem, 11cqw, 1.625rem);
+  font-weight: 800;
+}
+
+/* Lies over its tile and takes the mouse from it, so the links inside can be clicked. */
+.panel {
+  direction: rtl;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+.place[data-open="true"] .panel {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0.35rem;
+  border-radius: clamp(0.75rem, 1.8vw, var(--radius));
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.sheet a {
+  flex: 0 1 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+}
+
+.sheet a:hover {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.sheet a:focus-visible {
+  outline-color: var(--navy);
+  outline-offset: -3px;
+}
+
+.sheet span,
+.sheet p {
+  font-weight: 800;
+}
+
+.sheet p {
+  font-size: 1.125rem;
+}
+
+.sheet bdi {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pixels {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 0.5rem;
+}
+
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--accent-text);
+}
+
+/* Tiles too narrow for an address: it opens as a sheet below all five. */
+@media (max-width: 1279px) {
+  .main {
+    padding-block-end: 15rem;
+  }
+
+  .panel {
+    inset: 100% auto auto calc(var(--order) * -1 * (100% + var(--gap)));
+    width: calc(500% + 4 * var(--gap));
+    padding-block-start: 0.6rem;
+  }
+
+  .sheet {
+    min-height: 4rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .sheet a {
+    flex: none;
+    min-height: 3.1rem;
+  }
+
+  .place[data-open="true"] .banner {
+    background: var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .place {
+    aspect-ratio: 1 / 2;
+  }
+
+  .mark {
+    left: 50%;
+    top: 0.15em;
+    transform: translateX(-50%);
+  }
+}

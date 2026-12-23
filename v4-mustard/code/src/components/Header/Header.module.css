@@ -1,0 +1,160 @@
+/*
+ * Three columns: side, logo, side. The sides are always equally wide, so the logo never leaves the
+ * middle. Closed, they have no width; wide, they hold the links.
+ */
+.island {
+  --side: 0rem;
+  position: fixed;
+  z-index: 50;
+  inset-block-start: 0.875rem;
+  left: 50%;
+  display: grid;
+  grid-template-columns: var(--side) 5.5rem var(--side);
+  align-items: center;
+  max-width: calc(100vw - 1.75rem);
+  padding: 0.35rem 0.6rem;
+  border-radius: 2.25rem;
+  box-shadow: 0 0.5rem 1.75rem rgb(0 10 16 / 28%);
+  transform: translateX(-50%);
+  transition:
+    grid-template-columns 0.6s cubic-bezier(0.3, 1.15, 0.4, 1),
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.brand {
+  grid-area: 1 / 2;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+}
+
+.logo {
+  height: 2.6rem;
+  width: auto;
+}
+
+.nav {
+  grid-area: 1 / 1 / 2 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5.5rem;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.3s;
+}
+
+.right,
+.left {
+  display: flex;
+  min-width: 0;
+}
+
+.right {
+  justify-content: flex-end;
+  --towards-logo: -1;
+}
+
+.left {
+  justify-content: flex-start;
+  --towards-logo: 1;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: clamp(0.5rem, 0.95vw, 1rem);
+  border-radius: 1.5rem;
+  font-size: 0.975rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: var(--surface);
+}
+
+.nav a[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+@media (min-width: 861px) {
+  .nav a {
+    opacity: 0;
+    transform: translateX(calc(var(--towards-logo) * var(--far) * 5rem)) scale(0.6);
+    transition:
+      transform 0.35s,
+      opacity 0.15s;
+  }
+
+  .island[data-wide="true"] {
+    --side: clamp(17.5rem, 25vw, 22rem);
+  }
+
+  .island[data-wide="true"] .nav {
+    visibility: visible;
+  }
+
+  /* Both halves are filled evenly, although their words differ in length. */
+  .right,
+  .left {
+    justify-content: space-evenly;
+  }
+
+  .island[data-wide="true"] .nav a {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
+      opacity 0.3s 0.1s;
+  }
+}
+
+/* Small screens: opens downwards when tapped, still in two halves around the middle. */
+@media (max-width: 860px) {
+  .island {
+    grid-template-rows: auto 0fr;
+    transition:
+      grid-template-columns 0.45s cubic-bezier(0.3, 1.1, 0.4, 1),
+      grid-template-rows 0.45s cubic-bezier(0.3, 1.1, 0.4, 1),
+      background-color 0.35s,
+      color 0.35s;
+  }
+
+  .nav {
+    grid-area: 2 / 1 / 3 / -1;
+    column-gap: 0;
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+
+  .right,
+  .left {
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  .nav a {
+    justify-content: center;
+    padding-inline: 0.25rem;
+  }
+
+  .island[data-open="true"] {
+    --side: min(7rem, calc((100vw - 8.5rem) / 2));
+    grid-template-rows: auto 1fr;
+  }
+
+  .island[data-open="true"] .nav {
+    opacity: 1;
+    visibility: visible;
+  }
+}

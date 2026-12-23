@@ -1,0 +1,175 @@
+/* The extra 30% is the short hold: a few wheel notches and the page moves on. The padding is the
+   room for the pixels that lead into the next section. */
+.wrapper {
+  position: relative;
+  height: calc(var(--stage) * 1.3 + var(--seam));
+  padding-block-end: var(--seam);
+}
+
+.stage {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  height: var(--stage);
+  padding-block: 1.25rem calc(var(--toolbar) + 1.25rem);
+  overflow-x: clip;
+}
+
+/* Barely visible wall of text behind the cards, going on underneath the pixels. */
+.backdrop {
+  position: absolute;
+  inset: 0 0 calc(var(--seam) * -1);
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--mustard) 45%, var(--bg));
+  user-select: none;
+}
+
+.top,
+.controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+
+.top {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  font-weight: 900;
+}
+
+.skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  background: var(--surface);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.skip:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.track {
+  --card: min(64rem, 82vw);
+  --gap: 1.5rem;
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc(var(--index) * (var(--card) + var(--gap))));
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.1, 1);
+  touch-action: pan-y;
+  height: min(62vh, 38rem);
+  padding-inline: var(--gutter);
+}
+
+.card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: var(--card);
+  padding: clamp(1.25rem, 3.6vw, 3.25rem);
+  border-radius: var(--radius);
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.card[data-active="true"] {
+  opacity: 1;
+}
+
+.name {
+  font-size: clamp(1.9rem, 5.2vw, 4.25rem);
+  font-weight: 900;
+}
+
+.bio {
+  margin-block-start: clamp(0.75rem, 2vh, 1.5rem);
+  font-size: clamp(1.0625rem, 2.3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  line-height: 1.5;
+}
+
+.person span {
+  display: block;
+  font-weight: 700;
+}
+
+.person .roleEn {
+  font-weight: 400;
+  color: var(--muted);
+  text-align: right;
+}
+
+.emblem {
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0.8rem;
+  border-radius: 50%;
+  --bg: var(--accent); /* also the colour of the lines cut into the emblem */
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.controls {
+  justify-content: center;
+  gap: 1rem;
+}
+
+.controls p {
+  min-width: 4rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.controls button:hover {
+  color: var(--accent-text);
+}
+
+@media (max-width: 640px) {
+  .stage {
+    gap: 0.75rem;
+  }
+
+  .track {
+    --card: 84vw;
+    --gap: 0.75rem;
+    height: 66vh;
+  }
+
+  .skip {
+    font-size: 0.9375rem;
+  }
+}

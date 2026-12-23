@@ -1,0 +1,53 @@
+.wrapper {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+.marker {
+  display: block;
+  height: 0;
+}
+
+/* Held once its bottom edge reaches the bottom of the screen. */
+.from {
+  position: sticky;
+  inset-block-start: calc(var(--stage) - var(--height, var(--stage)));
+}
+
+/* Held with its top edge at the top of the screen until the page has scrolled to it. */
+.to {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: calc(100dvh - var(--height, 100dvh));
+  /* While it waits, its empty box lies over the first section. */
+  pointer-events: none;
+}
+
+.to > * {
+  pointer-events: auto;
+}
+
+.move {
+  position: relative;
+}
+
+/* Until the script takes over. */
+.waiting {
+  transform: translateX(-200%);
+}
+
+/* Half a stage of scrolling, plus one stage, is the length of the sideways move. */
+.spacer {
+  height: calc(var(--stage) / 2);
+}
+
+/* The outline overlaps both neighbours a little, so no hairlines show. */
+.room {
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  outline: 2px solid;
+  width: var(--seam-side);
+  height: var(--stage);
+}

@@ -1,0 +1,191 @@
+/* Starts under the last screen of the hero, so the growing circle reveals it in place. */
+.wrapper {
+  position: relative;
+  margin-block-start: calc(var(--stage) * -1);
+  background: var(--bg);
+}
+
+.stage {
+  min-height: var(--stage);
+  padding: 5rem var(--gutter);
+}
+
+.map {
+  position: relative;
+  display: grid;
+  gap: 4.5rem;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  opacity: 0;
+}
+
+.lines path[data-on="true"] {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.8s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.01s;
+}
+
+.centre {
+  position: relative;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
+  font-weight: 900;
+}
+
+.lead {
+  margin-block-start: 0.5rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.body {
+  margin-block-start: 1.25rem;
+}
+
+/* An empty marker: the line starts from its middle. */
+.hub {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 1rem);
+}
+
+.list {
+  display: grid;
+  gap: 2.5rem;
+  padding-inline-start: 2.75rem;
+}
+
+/* Uncovered from the side the branch touches: --cover hides it, --from is where it slides from. */
+.item {
+  --cover: inset(0 0 0 100%);
+  --from: 1.5rem;
+  clip-path: var(--cover);
+  transform: translateX(var(--from));
+  opacity: 0;
+}
+
+.item[data-on="true"] {
+  clip-path: inset(0);
+  transform: none;
+  opacity: 1;
+  transition:
+    clip-path 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.7s,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s,
+    opacity 0.2s 0.7s;
+}
+
+.item dt {
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.item dd {
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.75;
+}
+
+/* Must match WIDE in Advantages.tsx. */
+@media (min-width: 1000px) and (min-height: 640px) {
+  .wrapper {
+    height: calc(var(--stage) * 1.4);
+  }
+
+  .stage {
+    position: sticky;
+    inset-block-start: 0;
+    display: grid;
+    align-items: center;
+    height: var(--stage);
+    padding-block: 2rem;
+  }
+
+  .map {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(10.5rem, 24svh));
+    gap: 0 clamp(3.5rem, 6vw, 7rem);
+    align-items: center;
+  }
+
+  .lines path[data-on="true"] {
+    transition:
+      stroke-dashoffset 1.3s cubic-bezier(0.5, 0, 0.2, 1) 0.45s,
+      opacity 0.01s 0.45s;
+  }
+
+  .centre {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  /* The line passes between the heading and the paragraph. */
+  .centre {
+    display: grid;
+  }
+
+  .hub {
+    position: relative;
+    inset: auto;
+    order: 1;
+    margin-block: 1.75rem 0.25rem;
+  }
+
+  .body {
+    order: 2;
+  }
+
+  .list {
+    display: contents;
+  }
+
+  /* Right side: the branch touches the left edge of the text. */
+  .item {
+    --cover: inset(0 100% 0 0);
+    --from: -2rem;
+    grid-column: 1;
+    text-align: left;
+  }
+
+  .item:nth-child(n + 4) {
+    --cover: inset(0 0 0 100%);
+    --from: 2rem;
+    grid-column: 3;
+    text-align: right;
+  }
+
+  .item:nth-child(3n + 1) {
+    grid-row: 1;
+  }
+
+  .item:nth-child(3n + 2) {
+    grid-row: 2;
+  }
+
+  .item:nth-child(3n) {
+    grid-row: 3;
+  }
+
+  .item[data-on="true"] {
+    transition-delay: 1.65s;
+  }
+}

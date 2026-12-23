@@ -1,0 +1,164 @@
+.wrapper {
+  position: relative;
+  height: calc(var(--stage) * 5);
+  background: var(--receipt-bg);
+  color: var(--text);
+}
+
+/* RTL grid: the receipt is the first column (right), the counter lands on the left. */
+.stage {
+  position: sticky;
+  inset-block-start: 0;
+  height: var(--stage);
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  grid-template-rows: 100%; /* keeps the window at stage height while the paper overflows it */
+  gap: clamp(1rem, 6vw, 7rem);
+  padding-inline: var(--gutter);
+  overflow: hidden;
+}
+
+.window {
+  height: calc(100% - var(--toolbar));
+  padding-block-start: 2rem;
+}
+
+.feed {
+  position: relative;
+}
+
+.paper {
+  position: relative;
+  padding: 2.25rem clamp(1rem, 2.5vw, 2.25rem) 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.heading {
+  padding-block-end: 1.25rem;
+  border-block-end: 2px dashed currentColor;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 900;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1.1rem;
+  border-block-end: 1px dashed rgb(0 21 32 / 35%);
+  line-height: 1.5;
+}
+
+.row strong,
+.row small {
+  display: block;
+}
+
+.row strong {
+  font-size: 1.125rem;
+}
+
+.row small {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.cost {
+  flex: none;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-block-end: 2px dashed currentColor;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+}
+
+.footer {
+  padding-block: 1.25rem;
+  text-align: center;
+}
+
+.barcode {
+  height: 3.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 3px,
+    transparent 3px 5px,
+    var(--ink) 5px 6px,
+    transparent 6px 10px,
+    var(--ink) 10px 15px,
+    transparent 15px 18px
+  );
+}
+
+/* Torn zigzag that follows the printed line. */
+.edge {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  height: 12px;
+  background: conic-gradient(from 315deg at 50% 100%, var(--paper) 90deg, transparent 0) 50% 0 / 24px 12px;
+}
+
+.tally {
+  align-self: center;
+}
+
+.tally p {
+  margin-block-end: 1rem;
+  font-size: clamp(1rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: left; /* lines up with the $ signs, which fill from the left */
+}
+
+.signs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(1.6rem, 6vw, 5.25rem), 1fr));
+  font-size: clamp(2.1rem, 7.4vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--highlight);
+}
+
+.signs span {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.signs span[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phones: only the paper; the column of $ signs beside it is for wider screens. */
+@media (max-width: 640px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 1rem;
+  }
+
+  .tally {
+    display: none;
+  }
+
+  .window {
+    padding-block-start: 1rem;
+  }
+
+  .row {
+    padding-block: 0.8rem;
+  }
+}
