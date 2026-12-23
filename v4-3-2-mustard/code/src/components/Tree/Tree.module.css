@@ -1,0 +1,135 @@
+.tree {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trunk,
+.branch {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Tree.tsx draws it down to the growing end. */
+.trunk {
+  visibility: hidden;
+}
+
+.branch {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  opacity: 0;
+}
+
+.branch[data-twig="true"] {
+  stroke-width: 2;
+}
+
+.branch[data-on="true"] {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.8s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.01s;
+}
+
+.bud {
+  visibility: hidden;
+  fill: var(--accent);
+}
+
+/* The stretch inside the pixels, drawn by Crossing.tsx. */
+.crossing {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/*
+ * Heights at which the line turns aside in components/SidePass. While it moves, the end of the first
+ * section and the start of the second one fill the same screen, so both measure `out` at one place.
+ */
+.out,
+.into {
+  position: absolute;
+  left: 0;
+  visibility: hidden;
+}
+
+/* From the end of the section that is left; Contact (the one entered) counts from its start. */
+.out {
+  bottom: calc(var(--stage) * 0.38);
+}
+
+[data-seam="side"] ~ .out {
+  bottom: auto;
+  top: calc(var(--stage) * 0.62);
+}
+
+.into {
+  top: 6.25rem;
+}
+
+/* The line after a transition (WornLines.tsx): what is left of it, and the squares it fell into. */
+.smooth {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.smooth[data-twig="true"] {
+  stroke-width: 2;
+}
+
+.bits {
+  fill: var(--accent);
+  shape-rendering: crispEdges;
+}
+
+/* Squares that came loose never settle. */
+.loose {
+  animation: twitch 2.6s steps(1) infinite;
+}
+
+@keyframes twitch {
+  0%,
+  100% {
+    transform: none;
+  }
+  38% {
+    transform: translate(7px, 0);
+  }
+  46% {
+    transform: translate(-14px, 7px);
+  }
+  54% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+    transform: translate(0, -7px);
+  }
+  82% {
+    transform: none;
+  }
+  90% {
+    transform: translate(14px, 0);
+  }
+}
+
+/* Only measured, for the growing end. */
+.guide {
+  fill: none;
+  stroke: none;
+}
+
+/* The growing stroke of a mask, wide enough for loose squares. */
+.branch.uncover {
+  stroke: #fff;
+  stroke-width: 44;
+  stroke-linecap: butt;
+}

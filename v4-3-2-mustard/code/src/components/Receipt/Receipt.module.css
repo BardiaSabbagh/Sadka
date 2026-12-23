@@ -1,0 +1,158 @@
+.section {
+  position: relative;
+  padding: clamp(5rem, 10vw, 9rem) var(--gutter);
+}
+
+/* RTL grid: the paper is on the right of the line, the $ signs on the left. */
+.receipt {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--between);
+  padding-inline-start: var(--rail);
+}
+
+/* It is printed from the top when its branch arrives. */
+.paper {
+  --side: clamp(1rem, 2.5vw, 2.25rem);
+  position: relative;
+  width: min(100%, 31rem);
+  justify-self: end;
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: inset(0 0 100% 0);
+}
+
+.paper[data-grown="true"] {
+  clip-path: inset(0 0 -13px 0);
+  transition: clip-path 1.8s cubic-bezier(0.4, 0, 0.3, 1) 0.55s;
+}
+
+.paper > * {
+  padding-inline: var(--side);
+}
+
+.heading {
+  padding-block: 2.25rem 1.25rem;
+  border-block-end: 2px dashed currentColor;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 900;
+}
+
+/* As high as the paper, and uncovered at the same pace. */
+.money {
+  display: flex;
+  flex-direction: column;
+}
+
+.counter {
+  padding-block: 2.25rem 1.25rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1.1rem;
+  line-height: 1.5;
+}
+
+.item::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  border-block-end: 1px dashed rgb(0 21 32 / 35%);
+}
+
+.item strong,
+.item small {
+  display: block;
+}
+
+.item strong {
+  font-size: 1.125rem;
+}
+
+.item small {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.cost {
+  flex: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.signs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block-end: 1.5rem;
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: right; /* grows out of the branch, away from the line */
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-block-end: 2px dashed currentColor;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+}
+
+.footer {
+  padding-block: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+/* The torn edge. */
+.footer::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline: 0;
+  height: 12px;
+  background: conic-gradient(from 315deg at 50% 100%, var(--paper) 90deg, transparent 0) 50% 0 / 24px 12px;
+}
+
+.barcode {
+  height: 3.5rem;
+  margin-block-start: 1.25rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 3px,
+    transparent 3px 5px,
+    var(--ink) 5px 6px,
+    transparent 6px 10px,
+    var(--ink) 10px 15px,
+    transparent 15px 18px
+  );
+}
+
+/* Phones: only the paper, which has the $ signs on it as well. Must match SPLIT in Tree/measure.ts. */
+@media (max-width: 999.98px) {
+  .receipt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper {
+    justify-self: start;
+    width: min(100%, 36rem);
+  }
+
+  .money {
+    display: none;
+  }
+}

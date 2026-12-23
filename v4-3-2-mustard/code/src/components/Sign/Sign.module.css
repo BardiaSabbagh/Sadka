@@ -1,0 +1,68 @@
+.sign {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Some letters reach a little over their 24 units. */
+.letter,
+.logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.sign[data-state="logo"] .letter,
+.sign:not([data-state="logo"]) .logo {
+  visibility: hidden;
+}
+
+/* The letter tears into shifted strips just before the pixels take it. */
+.sign[data-state="glitch"] .letter {
+  animation: tear 0.42s steps(1) infinite;
+}
+
+@keyframes tear {
+  0% {
+    clip-path: inset(-5%);
+    transform: none;
+    color: var(--text);
+  }
+  20% {
+    clip-path: inset(-5% -5% 62%);
+    transform: translateX(-7%);
+    color: var(--accent);
+  }
+  40% {
+    clip-path: inset(34% -5% 22%);
+    transform: translateX(9%);
+    color: var(--text);
+  }
+  60% {
+    clip-path: inset(70% -5% -5%);
+    transform: translateX(-5%) skewX(-8deg);
+    color: var(--accent);
+  }
+  80% {
+    clip-path: inset(12% -5% 48%);
+    transform: translateX(6%);
+    color: var(--text);
+  }
+}
+
+.pixels {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  pointer-events: none;
+}
+
+/* No hairlines between its squares. */
+.letter {
+  shape-rendering: crispEdges;
+}

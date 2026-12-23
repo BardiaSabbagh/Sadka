@@ -1,0 +1,17 @@
+/* The bottom edge of this box is the invisible curtain the line rises from. */
+.curtain {
+  display: block;
+  overflow: clip;
+  padding-block-end: 0.12em;
+}
+
+.curtain > span {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.curtain[data-active="true"] > span,
+[data-grown="true"] .curtain > span {
+  transform: none;
+}
