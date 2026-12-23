@@ -1,0 +1,43 @@
+.word {
+  display: inline-block;
+}
+
+.block,
+.inner {
+  display: block;
+}
+
+.inner {
+  opacity: 0;
+}
+
+/* The invisible edge. It only exists while moving, so focus rings are never cut off. */
+[data-on="true"] > * > .word,
+[data-on="true"] > * > .block {
+  animation: edge 0.85s linear calc(var(--delay) + var(--line) * 75ms) backwards;
+}
+
+[data-on="true"] > * > * > .inner {
+  opacity: 1;
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay) + var(--line) * 75ms) backwards;
+}
+
+@keyframes edge {
+  from,
+  to {
+    clip-path: inset(-0.2em -0.5em);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(min(100%, 4rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    opacity: 1;
+  }
+}

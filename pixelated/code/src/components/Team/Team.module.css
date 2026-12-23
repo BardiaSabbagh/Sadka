@@ -1,0 +1,142 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(5rem, 12vw, 9rem) var(--seam);
+  overflow-x: clip;
+}
+
+.title {
+  padding-inline: var(--gutter);
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  font-weight: 900;
+}
+
+/* Scrolls sideways; the padding lets the first and last card reach the middle. */
+.track {
+  --grow: 0.66; /* set by Team.tsx while scrolling */
+  --card: min(44rem, 80vw);
+  display: flex;
+  padding: 1.5rem calc((100% - var(--card)) / 2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slot {
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: min(24rem, 60vh);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border: 8px solid #000;
+  filter: brightness(0.5);
+  transform: scale(calc(var(--grow) * 0.8));
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.35s;
+}
+
+.card[data-active="true"] {
+  filter: none;
+  transform: scale(var(--grow));
+}
+
+.card[data-active="false"] {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    filter: none;
+    transform: scale(1);
+  }
+
+  .card[data-active="false"]:hover {
+    transform: scale(0.88);
+  }
+}
+
+.name {
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  font-weight: 900;
+}
+
+.bio {
+  margin-block: clamp(0.75rem, 2vh, 1.25rem) 1rem;
+  font-size: clamp(1.0625rem, 1.7vw, 1.4375rem);
+  font-weight: 500;
+  line-height: 1.75;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  line-height: 1.5;
+}
+
+.person span {
+  display: block;
+  font-weight: 700;
+}
+
+.person .roleEn {
+  font-weight: 400;
+  color: var(--muted);
+  text-align: right;
+}
+
+.emblem {
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.controls p {
+  min-width: 4rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.controls button:hover {
+  color: var(--glow);
+}
+
+.controls button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-width: 6px;
+  }
+}

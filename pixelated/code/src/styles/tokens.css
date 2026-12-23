@@ -1,0 +1,31 @@
+/* Blood Moon palette plus the logo cream. Change a colour here and it changes everywhere. */
+:root {
+  --bg: #090607;
+  --surface: #1b0c10;
+  --secondary: #351018;
+  --accent: #c51e3a;
+  --glow: #ff526b; /* use for small red text on dark: --accent is too dim there */
+  --cream: #ede1c3; /* logo colour, main text on dark */
+  --paper: #f7efdd; /* receipt, text on --accent */
+  --muted: #b9a792; /* secondary text on dark */
+
+  /* Persian + Latin pairing: the browser picks the family per character. */
+  --font-body: "Bricolage Grotesque Variable", "Vazirmatn Variable", sans-serif;
+  /* Dot-matrix face that covers both scripts. Large sizes only. */
+  --font-pixel: "Handjet Variable", "Vazirmatn Variable", sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  /* Full-height stages use the large viewport so phone toolbars never uncover a gap;
+     --toolbar is the part a visible toolbar may hide. */
+  --stage: 100lvh;
+  --toolbar: calc(100lvh - 100svh);
+  /* Height of the pixel transitions, and the room sections leave for them at the end. */
+  --seam: 50vh;
+  /* How deep their last pixels reach into the section after. */
+  --tail: 62vh;
+  /* The same for the sideways one. */
+  --seam-side: max(50vw, 17rem);
+  --tail-side: 45vw;
+  /* Scroll length of the GlitchCover, during which the page stands still. */
+  --hold: calc(var(--stage) * 2.2);
+}
