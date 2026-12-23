@@ -1,0 +1,212 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+}
+
+.track {
+  position: relative;
+  height: 210lvh;
+}
+
+/* Through the pinned title, which lets the line slide past behind it. */
+.through {
+  position: absolute;
+  inset-block: 0;
+  left: var(--through);
+}
+
+.edge {
+  position: absolute;
+  inset-block-start: 7rem;
+  inset-inline-start: 10px; /* EDGE in Tree.tsx */
+}
+
+.stage {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  align-items: end;
+  height: 100svh;
+  padding: 0 var(--gutter) 1rem;
+  padding-inline-start: calc(var(--gutter) + var(--rail));
+  overflow: clip;
+}
+
+.logo {
+  position: absolute;
+  z-index: -1; /* behind the title, in front of the background of .stage */
+  left: 0;
+  top: var(--bar);
+  width: 74%;
+  height: calc(100% - var(--bar) - 2rem);
+}
+
+/* The line runs down along the right edge. */
+.below {
+  position: relative;
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) 0;
+  padding-inline-start: calc(var(--gutter) + var(--rail));
+}
+
+@media (min-width: 1000px) {
+  .below {
+    padding-block-start: 9rem;
+    padding-inline-start: 6rem;
+  }
+}
+
+.lead {
+  margin-block-end: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.channels {
+  --row: clamp(4.75rem, 8vw, 8rem);
+  border-block-end: 1px solid var(--line);
+}
+
+.channels li {
+  position: relative;
+  border-block-start: 1px solid var(--line);
+}
+
+.channels button {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: 100%;
+  min-height: var(--row);
+  font-size: clamp(2.25rem, 4.6vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.channels button span {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-end: 0.15em;
+}
+
+/* The open row turns its colours around. */
+.channels li[data-open="true"] button {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Beside the name; four people in two columns still fit into the height of one row. */
+.panel {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline: 50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 var(--gap);
+  color: var(--navy);
+  visibility: hidden;
+}
+
+.channels li[data-open="true"] .panel {
+  visibility: visible;
+}
+
+.panel a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  width: calc(50% - var(--gap));
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.panel a:only-child {
+  width: auto;
+  font-size: 1.75rem;
+}
+
+.panel a:hover bdi {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.panel p {
+  font-size: 1.75rem;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 2rem;
+  margin-block-start: clamp(4rem, 8vw, 8rem);
+  padding-block-end: 0.75rem;
+}
+
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 1.6vw, 2rem);
+}
+
+.bottom a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--accent-text);
+}
+
+@media (max-width: 760px) {
+  .stage {
+    padding-block-end: 2.5rem;
+  }
+
+  .logo {
+    width: 100%;
+    height: 62%;
+  }
+}
+
+/* Not enough room beside the name: the addresses open underneath it. */
+@media (max-width: 1100px) {
+  .panel {
+    position: static;
+    display: none;
+    padding: 0.25rem 0.75rem 0.75rem;
+    background: var(--text);
+  }
+
+  .channels li[data-open="true"] .panel {
+    display: block;
+  }
+
+  .panel a,
+  .panel a:only-child {
+    width: 100%;
+    font-size: 1.125rem;
+  }
+
+  .channels button {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* Phones: room for the line to get back to the edge below the title. */
+@media (max-width: 999.98px) {
+  .through {
+    inset-block-start: 10rem;
+  }
+
+  .below {
+    padding-block-start: 7rem;
+  }
+}

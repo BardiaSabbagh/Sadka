@@ -1,0 +1,45 @@
+/* Behind everything in its section, which needs `isolation: isolate`. */
+.tree {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trunk,
+.branch {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Tree.tsx draws it down to the growing end. */
+.trunk {
+  visibility: hidden;
+}
+
+.branch {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  opacity: 0;
+}
+
+.branch[data-twig="true"] {
+  stroke-width: 2;
+}
+
+.branch[data-on="true"] {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.8s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.01s;
+}
+
+.bud {
+  visibility: hidden;
+  fill: var(--accent);
+}

@@ -1,0 +1,69 @@
+/*
+ * Sadka brand palette: navy, cream and mustard. Every other shade is a mix of navy and cream.
+ *
+ * There is one look, no themes. Each section carries the class `navy` or `cream`, and they take
+ * turns down the page. The class sets every colour inside it. Mustard is the accent in both.
+ */
+:root {
+  --navy: #001520;
+  --cream: #ece1c2;
+  --mustard: #d19a2a;
+
+  --accent: var(--mustard);
+  --on-accent: var(--navy);
+
+  /* Persian + Latin pairing: the browser picks the family per character. */
+  --font-body: "Bricolage Grotesque Variable", "Vazirmatn Variable", sans-serif;
+  /* Nastaliq, the flowing half of every title. */
+  --font-script: "Gulzar", "Vazirmatn Variable", serif;
+
+  --radius: 0.5rem;
+  --gutter: clamp(1rem, 1.2vw, 1.5rem);
+  /* Distance between the four columns everything is set in. */
+  --gap: clamp(0.75rem, 1vw, 1.25rem);
+  /* The bar at the top: two rows of links. */
+  --bar: 4.75rem;
+  /* Full-height stages use the large viewport so phone toolbars never uncover a gap;
+     --toolbar is the part a visible toolbar may hide. */
+  --stage: 100lvh;
+  --toolbar: calc(100lvh - 100svh);
+
+  /* Where the line runs through the last title, measured from the left. */
+  --through: 80%;
+  /* Phones: room at the right edge for the line (components/Tree). */
+  --rail: 0rem;
+}
+
+@media (max-width: 999.98px) {
+  :root {
+    --rail: 1.5rem;
+  }
+}
+
+:root,
+.navy {
+  color-scheme: dark;
+  --bg: var(--navy);
+  --text: var(--cream);
+  --muted: color-mix(in srgb, var(--cream) 72%, var(--navy));
+  --accent-text: var(--mustard); /* hovered links, focus ring */
+  --line: color-mix(in srgb, var(--cream) 28%, var(--navy));
+  --field-line: color-mix(in srgb, var(--cream) 55%, var(--navy));
+}
+
+/* Mustard text is unreadable on cream, so text accents use navy there. */
+.cream {
+  color-scheme: light;
+  --bg: var(--cream);
+  --text: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 76%, var(--cream));
+  --accent-text: var(--navy);
+  --line: color-mix(in srgb, var(--navy) 28%, var(--cream));
+  --field-line: color-mix(in srgb, var(--navy) 60%, var(--cream));
+}
+
+.navy,
+.cream {
+  background: var(--bg);
+  color: var(--text);
+}

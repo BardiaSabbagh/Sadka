@@ -1,0 +1,280 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(5rem, 10vw, 10rem) 0 clamp(5rem, 8vw, 8rem);
+  padding-inline-start: var(--rail);
+  overflow: clip;
+}
+
+.section > h2 {
+  margin-inline: var(--gutter);
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block-start: clamp(2.5rem, 5vw, 5rem);
+}
+
+/* Between the second and the third column. */
+.lane {
+  position: absolute;
+  inset-block: -8rem 0;
+  inset-inline-start: 50%;
+}
+
+.group {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+.group > h3,
+.group > p {
+  padding-inline: var(--gutter);
+}
+
+.group h3 {
+  justify-self: start;
+  font-size: clamp(1.625rem, 2.4vw, 2.5rem);
+  font-weight: 800;
+}
+
+.group p {
+  padding-block: 0.5rem 2rem;
+  color: var(--muted);
+}
+
+/* The lines of the four lists meet, so they read as one sheet across the screen. */
+.group li {
+  position: relative;
+  padding: 0.55rem var(--gutter);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.group li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.group li span {
+  display: block;
+  clip-path: inset(0 0 100%);
+}
+
+.sheet[data-on="true"] li::before {
+  transform: none;
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 80ms);
+}
+
+.sheet[data-on="true"] li span {
+  clip-path: inset(0);
+  transition: clip-path 0.5s cubic-bezier(0.2, 0.6, 0.2, 1) calc(var(--i) * 80ms + 0.3s);
+}
+
+.group li:hover {
+  background: var(--mustard);
+  color: var(--navy);
+}
+
+.rest {
+  grid-column: 1 / -1;
+}
+
+.rest i {
+  display: block;
+  height: 1.75rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.rest i + i {
+  height: 3rem;
+  opacity: 0.7;
+}
+
+.rest i + i + i {
+  height: 5rem;
+  opacity: 0.45;
+}
+
+.rest i + i + i + i {
+  height: 0;
+  opacity: 0.25;
+}
+
+.steps {
+  width: fit-content;
+  margin: clamp(6rem, 11vw, 11rem) auto 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.steps h3,
+.steps li,
+.lead {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.lead {
+  display: block;
+  margin-block-end: 0.5rem;
+}
+
+.steps h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.steps > p {
+  color: var(--muted);
+}
+
+.steps ol {
+  margin-block-start: clamp(2rem, 4vw, 4rem);
+}
+
+.steps li {
+  padding-block: 0.6rem;
+  font-size: clamp(1.75rem, 4.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--cream) 48%, var(--navy));
+  transition: color 0.35s;
+}
+
+.steps li[data-active="true"] {
+  color: var(--text);
+}
+
+.steps li span {
+  vertical-align: middle;
+  color: var(--mustard);
+}
+
+.brackets {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(5rem, 10vw, 10rem) auto 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: clamp(2.5rem, 9.5vw, 10rem);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.frame > svg {
+  flex: none;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.frame > svg:last-child {
+  rotate: 180deg;
+}
+
+.brackets:hover .frame > svg:first-child {
+  translate: 0.8rem;
+}
+
+.brackets:hover .frame > svg:last-child {
+  translate: -0.8rem;
+}
+
+.words {
+  display: grid;
+  overflow: clip;
+  white-space: nowrap;
+}
+
+.words > span {
+  grid-area: 1 / 1;
+  translate: 0 110%;
+  visibility: hidden;
+}
+
+.words > span[data-state="in"],
+.words > span[data-state="out"] {
+  transition:
+    translate 0.55s cubic-bezier(0.3, 0, 0.1, 1),
+    visibility 0.55s;
+}
+
+.words > span[data-state="in"] {
+  translate: 0;
+  visibility: visible;
+}
+
+.words > span[data-state="out"] {
+  translate: 0 -110%;
+}
+
+.brackets:hover .words {
+  color: var(--mustard);
+}
+
+/* Room for the line and its branches. */
+@media (min-width: 1000px) {
+  .sheet {
+    margin-block-start: 14rem;
+  }
+
+  .brackets {
+    margin-block-start: 12rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group {
+    padding-block-end: 6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .group {
+    padding-block-end: 2.5rem;
+  }
+
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: room for the line to get back to the edge below the title. */
+@media (max-width: 999.98px) {
+  .sheet {
+    margin-block-start: 6.5rem;
+  }
+}
+
+/* Two columns: the branch to the second one starts above the first, so it needs more room. */
+@media (min-width: 560.02px) and (max-width: 999.98px) {
+  .sheet {
+    margin-block-start: 11rem;
+  }
+}

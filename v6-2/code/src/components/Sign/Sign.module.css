@@ -1,0 +1,26 @@
+/* Cut off just outside the 24 units, because some letters reach a little over them. */
+.sign {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(-4%);
+  fill: currentColor;
+}
+
+/* Lengths here are units of the drawing: 27 is its height and the cut-off on both sides. */
+.letter,
+.logo {
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--delay);
+}
+
+.logo {
+  transform: translateY(27px);
+}
+
+[data-grown="true"] .letter {
+  transform: translateY(-27px);
+}
+
+[data-grown="true"] .logo {
+  transform: none;
+}

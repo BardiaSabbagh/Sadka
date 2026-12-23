@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--bar) var(--gutter) 1.25rem;
+  overflow: clip;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero > :first-child {
+  position: absolute;
+}
+
+.middle {
+  margin-block: auto;
+}
+
+.name {
+  display: flex;
+  justify-content: space-between;
+  font-size: calc((100vw - 2 * var(--gutter)) * 0.278);
+  font-weight: 800;
+  line-height: 0.8;
+}
+
+.name > span {
+  overflow: visible clip;
+  padding-block: 0.04em;
+}
+
+.name > span > span {
+  display: block;
+  animation: up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes up {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+.facts {
+  margin-block-start: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+}
+
+.bottom {
+  display: flex;
+  gap: 2.5rem;
+  min-height: 1.5rem;
+}
+
+.hero > .card {
+  position: absolute;
+  inset-block-end: 1.25rem;
+  inset-inline-end: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(25rem, calc(100% - 2 * var(--gutter)));
+  padding: 0.6rem;
+  padding-inline-end: 1.25rem;
+  border-radius: 1.25rem;
+}
+
+.picture {
+  flex: none;
+  width: 6.25rem;
+  height: 6.25rem;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block-start: 0.35rem;
+  padding-inline: 1.5rem;
+  border-radius: 99rem;
+  background: var(--navy);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card a:hover {
+  background: var(--mustard);
+  color: var(--navy);
+}
+
+@media (max-width: 900px) {
+  .bottom {
+    order: 3;
+    justify-content: space-between;
+    margin-block-start: 1rem;
+  }
+
+  .hero > .card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+}

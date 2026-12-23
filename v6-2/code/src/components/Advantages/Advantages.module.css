@@ -1,0 +1,193 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(5rem, 10vw, 10rem) var(--gutter);
+  padding-inline-start: calc(var(--gutter) + var(--rail));
+  overflow: clip;
+}
+
+/* Title on the right, the intro below it on the left, and the line between the two. */
+.head {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 26rem);
+  gap: 7rem 4rem;
+}
+
+.head > h2 {
+  grid-column: 1 / -1;
+}
+
+.middle {
+  grid-area: 2 / 1 / 3 / -1;
+  justify-self: center;
+}
+
+.intro {
+  grid-area: 2 / 2;
+}
+
+.intro h3 {
+  margin-block-end: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.table {
+  position: relative;
+  max-width: 84rem;
+  margin: clamp(4rem, 8vw, 8rem) auto 0;
+}
+
+/* Down the middle, behind the stickers. */
+.lane {
+  position: absolute;
+  inset-block: -8rem 0;
+  inset-inline-start: 50%;
+}
+
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem) 0;
+}
+
+.stickers li {
+  --tilt: -7deg;
+  --paper: var(--cream);
+  --ink: var(--navy);
+  position: relative;
+  width: min(23rem, 108%);
+  cursor: grab;
+  user-select: none;
+}
+
+.stickers li[data-held] {
+  cursor: grabbing;
+}
+
+.stickers li > div {
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  min-height: 14rem;
+  padding: 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0.45rem solid var(--edge, var(--cream));
+  border-radius: 2.25rem;
+  box-shadow: 0 0.6rem 1.6rem rgb(0 6 10 / 45%);
+  text-align: center;
+  rotate: var(--tilt);
+  scale: 1.7;
+  opacity: 0;
+}
+
+.stickers[data-on="true"] li > div {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.12s;
+}
+
+.stickers[data-on="true"] li[data-held] > div {
+  scale: 1.05;
+  transition-delay: 0s !important;
+}
+
+.stickers h3 {
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 900;
+}
+
+/* Three papers, three shapes, and no two at the same angle. */
+.stickers li:nth-child(2) {
+  --tilt: 5deg;
+  --paper: var(--mustard);
+  z-index: 1;
+}
+
+.stickers li:nth-child(3) {
+  --tilt: -3deg;
+  --paper: var(--navy);
+  --ink: var(--cream);
+}
+
+.stickers li:nth-child(4) {
+  --tilt: 6deg;
+  --paper: var(--navy);
+  --ink: var(--cream);
+}
+
+.stickers li:nth-child(5) {
+  --tilt: -4deg;
+  --edge: var(--mustard);
+}
+
+.stickers li:nth-child(6) {
+  --tilt: 8deg;
+  --paper: var(--mustard);
+}
+
+.stickers li:nth-child(3n + 2) > div {
+  aspect-ratio: 1;
+  padding: 2.75rem;
+  border-radius: 50%;
+}
+
+.stickers li:nth-child(3n) > div {
+  border-radius: 9rem;
+  padding-inline: 3rem;
+}
+
+/* Room for the branches from above. */
+@media (min-width: 1000px) {
+  .table {
+    margin-block-start: 15rem;
+  }
+
+  .stickers {
+    row-gap: 8rem;
+  }
+}
+
+/* Tablets: the branches pass over the first one in a row, so the rows stand farther apart. */
+@media (min-width: 761px) and (max-width: 999.98px) {
+  .table {
+    margin-block-start: 7rem;
+  }
+
+  .stickers {
+    row-gap: 6rem;
+  }
+}
+
+@media (max-width: 999.98px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    grid-area: 2 / 1;
+  }
+}
+
+/* Leaning columns would squeeze the text: one zigzag column, each lying on the one before. */
+@media (max-width: 760px) {
+  .stickers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .stickers li {
+    width: min(19rem, 92%);
+    margin-block-start: -0.5rem;
+    justify-self: start;
+  }
+
+  .stickers li:nth-child(even) {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,289 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(5rem, 10vw, 10rem) var(--gutter) 0;
+  padding-inline-start: calc(var(--gutter) + var(--rail));
+}
+
+/* Text in the first column, the form in the last two. */
+.body {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3rem var(--gap);
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(5rem, 10vw, 10rem);
+}
+
+.intro {
+  grid-column: 1;
+}
+
+.account {
+  width: fit-content;
+}
+
+/* Between the text and the form. */
+.lane {
+  position: absolute;
+  inset-block: 0 clamp(5rem, 10vw, 10rem);
+  inset-inline-start: calc((100% - 3 * var(--gap)) / 4 + var(--gap) / 2 + 2rem);
+}
+
+@media (min-width: 1000px) {
+  .body {
+    margin-block-start: 9rem;
+  }
+
+  .body > .card {
+    margin-inline-start: 4rem;
+  }
+}
+
+.intro > h3 {
+  margin-block-end: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.card {
+  grid-column: 2 / -1;
+  border-block-start: 1px solid var(--text);
+}
+
+/* Steps differ in length; a steady height keeps the buttons from jumping. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-height: 26rem;
+}
+
+.form[hidden],
+.step[hidden] {
+  display: none;
+}
+
+.progress {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.progress p {
+  padding-block: 0.5rem;
+}
+
+.bar {
+  height: 0.25rem;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.step {
+  min-width: 0;
+  border: 0;
+  animation: enter 0.55s cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+/* The next question is uncovered from the right, the reading direction. */
+@keyframes enter {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.step legend {
+  margin-block-end: 1.5rem;
+  font-size: clamp(2rem, 4.2vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem var(--gap);
+  align-items: start;
+}
+
+.pair label {
+  font-weight: 600;
+}
+
+/* Lines to write on, not boxes. */
+.step input[type="text"],
+.step textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 0;
+  background: transparent;
+  border: 0;
+  border-block-end: 2px solid var(--field-line);
+  border-radius: 0;
+  font-size: 1.25rem;
+}
+
+.step :is(input[type="text"], textarea):focus-visible {
+  outline: none;
+  border-color: var(--text);
+  box-shadow: 0 3px var(--text);
+}
+
+.step textarea {
+  resize: vertical;
+}
+
+.step ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.step [aria-invalid="true"] {
+  border-color: var(--text);
+}
+
+.error {
+  width: fit-content;
+  margin-block-start: 0.5rem;
+  padding-inline: 0.5rem;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+.chip {
+  position: relative;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.chip input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--text);
+  border-radius: 99rem;
+}
+
+.chip span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 40rem;
+  height: 40rem;
+  margin: -20rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.chip input:hover + span {
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.chip input:checked + span {
+  color: var(--on-accent);
+}
+
+.chip input:checked + span::before {
+  transform: scale(1);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: auto;
+}
+
+.actions > * {
+  min-width: 11rem;
+  min-height: 3.5rem;
+}
+
+.back {
+  padding-inline: 1.5rem;
+  border: 1px solid var(--text);
+  border-radius: 99rem;
+  font-weight: 600;
+}
+
+.back:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.done h3 {
+  margin-block: 1.5rem 0.75rem;
+  font-size: clamp(2rem, 4.2vw, 4.25rem);
+  font-weight: 900;
+}
+
+.done .actions {
+  margin-block-start: 2rem;
+}
+
+@media (max-width: 900px) {
+  .intro,
+  .card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions > * {
+    flex: 1;
+    min-width: 8rem;
+  }
+}
+
+/* Phones: room for the line to get back to the edge below the title. */
+@media (max-width: 999.98px) {
+  .body {
+    margin-block-start: 3.5rem;
+  }
+}

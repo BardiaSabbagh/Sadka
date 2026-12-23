@@ -1,0 +1,127 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding-block-start: clamp(5rem, 10vw, 10rem);
+}
+
+.head,
+.body {
+  padding-inline: calc(var(--gutter) + var(--rail)) var(--gutter);
+}
+
+.body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+/* Between the texts and the sculpture. */
+.lane {
+  position: absolute;
+  inset-block: 8rem 0;
+  inset-inline-start: 50%;
+}
+
+.stage {
+  position: sticky;
+  inset-block-start: var(--bar);
+  height: calc(100svh - var(--bar));
+}
+
+.own {
+  display: none;
+}
+
+.list li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 72svh;
+}
+
+.list h3 {
+  font-size: clamp(2.25rem, 4.6vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-block: 0.25rem 1.25rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid var(--text);
+}
+
+.bio {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  line-height: 1.85;
+}
+
+/* The slogan slides with the scrolling; where that is not supported it simply stands. */
+.band {
+  display: flex;
+  gap: 0.35em;
+  margin-block-start: clamp(2rem, 4vw, 4rem);
+  overflow: clip;
+  border-block-start: 1px solid var(--text);
+  font-size: clamp(3rem, 9vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@supports (animation-timeline: view()) {
+  .band span {
+    animation: slide linear both;
+    animation-timeline: view(block);
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-110%);
+  }
+}
+
+@media (min-width: 901px) {
+  .list li > :not(.own) {
+    transition: opacity 0.4s;
+  }
+
+  .list li[data-active="false"] > :not(.own) {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 900px) {
+  .body {
+    display: block;
+    margin-block-start: 2rem;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .own {
+    display: block;
+    height: min(80vw, 26rem);
+  }
+
+  .list li {
+    min-height: 0;
+    margin-block-end: 4rem;
+  }
+}
+
+/* Phones: room for the line to get back to the edge below the title. */
+@media (max-width: 999.98px) {
+  .body {
+    margin-block-start: 6rem;
+  }
+}

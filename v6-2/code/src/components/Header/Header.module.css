@@ -1,0 +1,163 @@
+.bar {
+  position: fixed;
+  z-index: 10;
+  inset-inline: 0;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+}
+
+.bar[data-clear="true"] {
+  --accent: var(--cream);
+  background: transparent;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.logo {
+  width: auto;
+  height: 2.75rem;
+}
+
+.sign {
+  width: 1rem;
+  height: 1rem;
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  animation: turn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-270deg) scale(0);
+  }
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 99rem;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action:hover {
+  background: var(--mustard);
+  color: var(--navy);
+}
+
+/* Two rows of three. */
+.nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  gap: 0 2rem;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.toggle {
+  display: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.menu {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  padding: 0 var(--gutter) 1.5rem;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  animation: unfold 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Opens from its middle, like the page itself. */
+@keyframes unfold {
+  from {
+    clip-path: inset(50% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--bar);
+}
+
+.menu nav {
+  display: grid;
+  margin-block: auto;
+}
+
+.menu nav a {
+  padding-block: 0.25rem;
+  font-size: clamp(2rem, 11vw, 4rem);
+  font-weight: 900;
+  line-height: 1.5;
+  text-decoration: none;
+  border-block-end: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .start {
+    gap: 1rem;
+  }
+}

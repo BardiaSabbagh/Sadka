@@ -1,0 +1,63 @@
+.opening {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  animation: stay 1.5s;
+}
+
+.opening i {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.1%;
+  background: var(--navy);
+  animation: away 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.8s both;
+}
+
+.opening i:first-child {
+  --to: -100%;
+  top: 0;
+}
+
+.opening i:nth-child(2) {
+  --to: 100%;
+  bottom: 0;
+}
+
+.opening b {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 0.75rem);
+  height: 1.5rem;
+  background: var(--cream);
+  transform-origin: right;
+  animation:
+    run 0.75s cubic-bezier(0.6, 0, 0.2, 1) both,
+    thin 0.2s 0.75s forwards;
+}
+
+@keyframes stay {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes run {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes thin {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes away {
+  to {
+    transform: translateY(var(--to));
+  }
+}
