@@ -9,7 +9,7 @@ Open `index.html` to choose a version.
 | 4.3.2 (mustard) | A line grows through the page and slowly breaks into pixels | [v4-3-2-mustard](v4-3-2-mustard/) | [code](v4-3-2-mustard/code/) |
 | 4.2 | One line runs through the whole page and gives every item a branch | [v4-2](v4-2/) | [code](v4-2/code/) |
 | 4 (mustard) | Floating menu and pixel transitions between navy and cream sections | [v4-mustard](v4-mustard/) | [code](v4-mustard/code/) |
-| Telegram | A pixel logo on black that you dive into by scrolling | [telegram](telegram/) | [code](telegram/code/) |
+| Pixelated | A pixel logo on black that you dive into by scrolling | [pixelated](pixelated/) | [code](pixelated/code/) |
 
 ## How it is organised
 
@@ -23,7 +23,7 @@ Open `index.html` to choose a version.
 cd v6-2/code
 npm install
 npm run dev
-npm run standalone   # rebuilds v6-2/index.html (not available in the Telegram version)
+npm run standalone   # rebuilds v6-2/index.html (not available in the Pixelated version)
 ```
 
 ## Good to know
