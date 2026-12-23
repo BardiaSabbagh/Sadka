@@ -1,0 +1,186 @@
+.footer {
+  position: relative;
+  padding: clamp(7rem, 11vw, 10rem) var(--gutter) 1.5rem;
+}
+
+.lead {
+  margin-block-start: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.channels {
+  position: relative;
+  direction: ltr; /* S A D K A */
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-block-start: 16rem;
+  padding-block-end: 8.5rem; /* the open addresses */
+}
+
+/* Each letter grows down out of its branch. */
+.channels li {
+  clip-path: inset(0 0 100% 0);
+}
+
+.channels li[data-grown="true"] {
+  clip-path: none;
+  animation: grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
+}
+
+@keyframes grow {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.channels button {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  font-weight: 800;
+  transition: color 0.2s;
+}
+
+.letter {
+  width: 15vw;
+  height: 15vw;
+}
+
+.channel {
+  margin-block-start: 1.25rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  line-height: 1.5;
+}
+
+.channels li[data-open="true"] button {
+  color: var(--accent);
+}
+
+.panel {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  direction: rtl;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  height: 8.5rem;
+  visibility: hidden;
+}
+
+.channels li[data-open="true"] .panel {
+  visibility: visible;
+}
+
+.panel a {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  text-decoration: none;
+}
+
+.panel a:only-child,
+.panel p {
+  font-size: 1.625rem;
+  font-weight: 700;
+}
+
+.panel span {
+  font-weight: 700;
+}
+
+.panel a:hover bdi {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-start: 2rem;
+}
+
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--accent-text);
+}
+
+/* Phones: one letter under the other, each on its own branch. Must match SPLIT in Tree.tsx. */
+@media (max-width: 999.98px) {
+  .footer {
+    padding-block-start: 5rem;
+  }
+
+  .channels {
+    direction: rtl;
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: 2rem;
+    padding-block-end: 0;
+    padding-inline-start: var(--rail);
+  }
+
+  .channels button {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 6.5rem;
+  }
+
+  .letter {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .channel {
+    margin: 0;
+  }
+
+  .panel {
+    position: static;
+    display: none;
+    height: auto;
+    padding-block: 0.25rem 1.25rem;
+  }
+
+  .channels li[data-open="true"] .panel {
+    display: block;
+  }
+
+  .panel a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    min-height: 3rem;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .panel a:only-child,
+  .panel p {
+    font-size: 1.1875rem;
+  }
+}

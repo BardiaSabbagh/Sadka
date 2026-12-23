@@ -1,0 +1,240 @@
+.section {
+  position: relative;
+  padding: clamp(7rem, 11vw, 10rem) var(--gutter);
+}
+
+.intro {
+  max-width: 46rem;
+}
+
+.lead {
+  margin-block: 1rem 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.card {
+  max-width: 46rem;
+  margin: 11.5rem auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius);
+}
+
+/* Steps differ in length; a steady height keeps the buttons from jumping. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-height: 24rem;
+}
+
+.form[hidden],
+.step[hidden] {
+  display: none;
+}
+
+.progress p {
+  margin-block-end: 0.4rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step {
+  min-width: 0;
+  border: 0;
+  animation: enter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The next question comes from the left, the reading direction. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(-2rem);
+  }
+}
+
+.step legend {
+  margin-block-end: 1rem;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pair label {
+  display: block;
+  margin-block-end: 0.4rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.step input[type="text"],
+.step textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: 2px solid var(--field-line);
+  border-radius: 0.75rem;
+}
+
+.step textarea {
+  resize: vertical;
+}
+
+.step ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.step [aria-invalid="true"] {
+  border-color: var(--text);
+}
+
+.error {
+  margin-block-start: 0.5rem;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1rem;
+}
+
+.chip {
+  position: relative;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.chip input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-inline: 1.4rem;
+  overflow: hidden;
+  border: 2px solid var(--field-line);
+  border-radius: 0.875rem;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.chip span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 40rem;
+  height: 40rem;
+  margin: -20rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.chip input:hover + span {
+  border-color: var(--text);
+}
+
+.chip input:checked + span {
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.chip input:checked + span::before {
+  transform: scale(1);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: auto;
+}
+
+.actions > * {
+  min-width: 9rem;
+}
+
+.back {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  border: 2px solid var(--field-line);
+  border-radius: 0.75rem;
+  font-weight: 700;
+}
+
+.back:hover {
+  border-color: var(--text);
+}
+
+.done h3 {
+  margin-block-end: 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.done .actions {
+  margin-block-start: 1.5rem;
+}
+
+/* Must match SPLIT in Tree.tsx. */
+@media (max-width: 999.98px) {
+  .section {
+    padding-block: 5rem;
+  }
+
+  .card {
+    margin: 2.5rem var(--rail) 2.5rem 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

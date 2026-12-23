@@ -1,0 +1,75 @@
+/*
+ * Sadka brand palette: navy, cream and mustard. Every other shade is a mix of navy and cream.
+ *
+ * There is one look, no themes. Each section carries the class `navy` or `cream`, and they take
+ * turns down the page. The class sets every colour inside it, so a card in the other tone only
+ * needs the other class. Mustard is the accent in both.
+ */
+:root {
+  --navy: #001520;
+  --cream: #ece1c2;
+  --mustard: #d19a2a;
+
+  /* The printed receipt. */
+  --ink: #001520;
+  --paper: #f7f5ef;
+
+  --accent: var(--mustard);
+  --on-accent: var(--navy);
+
+  /* Persian + Latin pairing: the browser picks the family per character. */
+  --font-body: "Bricolage Grotesque Variable", "Vazirmatn Variable", sans-serif;
+
+  --radius: 1.75rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  /* Room for the line (components/Tree): between two columns, or on phones beside the content. */
+  --between: clamp(8rem, 15vw, 15rem);
+  --rail: 0px;
+  /* Full-height stages use the large viewport so phone toolbars never uncover a gap;
+     --toolbar is the part a visible toolbar may hide. */
+  --stage: 100lvh;
+  --toolbar: calc(100lvh - 100svh);
+}
+
+/* Must match SPLIT in Tree.tsx. */
+@media (max-width: 999.98px) {
+  :root {
+    --rail: 2.5rem;
+  }
+}
+
+:root,
+.navy {
+  color-scheme: dark;
+  --bg: var(--navy);
+  --surface: color-mix(in srgb, var(--navy) 93%, var(--cream));
+  --text: var(--cream);
+  --muted: color-mix(in srgb, var(--cream) 72%, var(--navy));
+  --accent-text: var(--mustard); /* hovered links, focus ring */
+  --highlight: var(--cream);
+  --line: color-mix(in srgb, var(--cream) 28%, var(--navy));
+  --field-line: color-mix(in srgb, var(--cream) 55%, var(--navy));
+  --ink-soft: #4a5257;
+  --receipt-bg: var(--navy);
+}
+
+/* Mustard text is unreadable on cream, so text accents use navy there. */
+.cream {
+  color-scheme: light;
+  --bg: var(--cream);
+  --surface: color-mix(in srgb, var(--cream) 93%, var(--navy));
+  --text: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 76%, var(--cream));
+  --accent-text: var(--navy);
+  --highlight: var(--navy);
+  --line: color-mix(in srgb, var(--navy) 28%, var(--cream));
+  --field-line: color-mix(in srgb, var(--navy) 60%, var(--cream));
+  --ink-soft: #45616b;
+  --receipt-bg: var(--cream);
+}
+
+.navy,
+.cream {
+  background: var(--bg);
+  color: var(--text);
+}

@@ -1,0 +1,123 @@
+.section {
+  position: relative;
+  padding: clamp(7rem, 11vw, 10rem) var(--gutter);
+}
+
+.header {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--between);
+  margin-block-start: 11rem;
+}
+
+/* Right and left in turn down the line. */
+.grid > :nth-child(even) {
+  margin-block-start: 9rem;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  /* See-through until it is hovered, focused or tapped. */
+  opacity: 0.28;
+  transition:
+    opacity 0.4s,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The same photo seen through glass, drawn by lib/glass.ts. */
+.glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.4s;
+}
+
+.cover:is(:focus-visible, [aria-pressed="true"]) {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.cover:is(:focus-visible, [aria-pressed="true"]) .glass {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .cover:hover {
+    z-index: 1;
+    opacity: 1;
+    transform: scale(1.06);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .cover:hover .glass {
+    opacity: 0;
+  }
+}
+.coverLine {
+  position: absolute;
+  inset-block-start: 7%;
+  inset-inline: 6%;
+  font-size: clamp(1.35rem, 2.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: start;
+}
+.caption {
+  padding-block-start: 1.25rem;
+  text-align: center;
+}
+
+.caption h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+}
+
+.caption [lang="en"] {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.caption p {
+  color: var(--muted);
+}
+
+/* Must match SPLIT in Tree.tsx. */
+@media (max-width: 999.98px) {
+  .section {
+    padding-block: 5rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    max-width: 40rem;
+    margin-block-start: 2.5rem;
+    padding-inline-start: var(--rail);
+  }
+
+  .grid > :nth-child(even) {
+    margin-block-start: 0;
+  }
+
+  .cover:is(:focus-visible, [aria-pressed="true"]) {
+    transform: scale(1.03);
+  }
+}
